@@ -1,28 +1,12 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
 node_modules
-.tools/
 dist
-dist-ssr
-*.local
-
-# Large duplicate audio at repo root (canonical copy in public/music/)
-/JMSN*.mp3
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+*.log
+.vercel
+.env*
+.tools/
+
+# Kept only on this computer
+/JMSN*.mp3
+# Original photos: some contain GPS locations
+/original-photos/

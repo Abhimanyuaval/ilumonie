@@ -1,75 +1,74 @@
-# React + TypeScript + Vite
+# Monie's Universe
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-screen, mobile-first love story website for Monie, made by Abhi.
+Built with React and Vite. All animations are plain CSS and canvas, so it stays light on phones.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Needs Node.js 20.19+ or 22.12+.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install       # first time only
+npm run dev       # open the link it prints
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the site and reloads when you edit |
+| `npm run dev -- --host` | Same, and lets a phone on your Wi-Fi open it |
+| `npm run build` | Creates the finished site in `dist/` |
+| `npm run preview` | Shows the finished `dist/` site locally |
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+To put it online, import this repo on Vercel. Leave **Root Directory** empty and choose the
+**Vite** preset (build command `npm run build`, output `dist`). Every push to `main` then updates the site.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Structure
 
 ```
+ilumonie/
+├── public/
+│   ├── images/              photo1.jpeg ... photo7.jpeg
+│   ├── favicon.svg
+│   └── music.mp3
+├── src/
+│   ├── components/
+│   │   ├── Welcome.jsx        Welcome + Our story
+│   │   ├── Memories.jsx       2026 memories + Himachal trip
+│   │   ├── LoveLetter.jsx     Envelope + letter
+│   │   ├── Reasons.jsx        Why Abhi loves Monie + 2027
+│   │   └── FinalSurprise.jsx  Heart explosion + last photo
+│   ├── App.jsx                Page order, music, stars, hearts, sparkles
+│   ├── App.css                All styling and colours
+│   └── main.jsx               Starts React
+├── index.html
+├── package.json
+└── vite.config.js
+```
+
+## Change the content
+
+The words sit at the top of each component file.
+
+| To change | Edit |
+| --- | --- |
+| Story lines | `STORY` in `Welcome.jsx` |
+| Photos and captions | `MEMORIES` and `HIMACHAL` in `Memories.jsx` |
+| The letter | `LETTER` in `LoveLetter.jsx` (one line = one paragraph) |
+| Reasons, 2027 promises | `REASONS` and `PROMISES` in `Reasons.jsx` |
+| Final message and photo | `FinalSurprise.jsx` |
+| Song | Replace `public/music.mp3` |
+| Colours | `:root` at the top of `App.css` |
+
+**Add a photo:** save it as `public/images/photo8.jpeg`, then add a line to `MEMORIES` or `HIMACHAL`:
+
+```js
+{ photo: 'photo8', alt: 'What the photo shows', caption: 'Your caption' },
+```
+
+Add `wide: true` for a landscape photo.
+
+## Good to know
+
+- Phones block sound until a tap, so the music starts with the "Step inside" button.
+- If a visitor's device has "reduce motion" on, the page shows everything without animation.
+- `index.html` asks search engines not to list the site. Anyone with the link can still open it.
