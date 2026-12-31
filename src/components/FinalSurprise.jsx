@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import surprisePhoto from '../images/photo1.jpeg'
 
 const MESSAGE = [
   'Monie, if 2026 had a highlight, it was you.',
@@ -27,7 +28,7 @@ export default function FinalSurprise({ onBurst }) {
         </button>
       ) : (
         <>
-          <img src="/images/photo1.jpeg" alt="Abhi and Monie, with Monie leaning on Abhi’s shoulder" />
+          <img src={surprisePhoto} alt="Abhi and Monie, with Monie leaning on Abhi’s shoulder" />
           <div className="finale__words" role="status">
             {MESSAGE.map((line, i) => (
               <p key={line} style={{ '--i': i }}>{line}</p>

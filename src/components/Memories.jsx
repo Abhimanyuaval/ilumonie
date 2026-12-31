@@ -1,5 +1,8 @@
 // "2026 memories" + "Himachal trip"
-// To add a photo: put it in public/images/ and add one line to a list below.
+// To add a photo: put it in src/images/ and add one line to a list below.
+
+// Finds every photo in src/images/, so new ones need no import line
+const IMAGES = import.meta.glob('../images/*.jpeg', { eager: true, import: 'default' })
 
 const MEMORIES = [
   { photo: 'photo2', alt: 'The two of us beside a Christmas tree', caption: 'The tree was pretty. You were prettier.' },
@@ -19,7 +22,7 @@ function Polaroids({ photos }) {
       {photos.map(({ photo, alt, caption, wide }) => (
         <div className="polaroid-slot" key={photo} data-reveal>
           <figure className={`polaroid ${wide ? 'polaroid--wide' : ''}`}>
-            <img src={`/images/${photo}.jpeg`} alt={alt} loading="lazy" />
+            <img src={IMAGES[`../images/${photo}.jpeg`]} alt={alt} loading="lazy" />
             <figcaption>{caption}</figcaption>
           </figure>
         </div>

@@ -27,7 +27,6 @@ To put it online, import this repo on Vercel. Leave **Root Directory** empty and
 ```
 ilumonie/
 ├── public/
-│   ├── images/              photo1.jpeg ... photo7.jpeg
 │   ├── favicon.svg
 │   └── music.mp3
 ├── src/
@@ -37,6 +36,7 @@ ilumonie/
 │   │   ├── LoveLetter.jsx     Envelope + letter
 │   │   ├── Reasons.jsx        Why Abhi loves Monie + 2027
 │   │   └── FinalSurprise.jsx  Heart explosion + last photo
+│   ├── images/                photo1.jpeg ... photo7.jpeg
 │   ├── App.jsx                Page order, music, stars, hearts, sparkles
 │   ├── App.css                All styling and colours
 │   └── main.jsx               Starts React
@@ -59,7 +59,7 @@ The words sit at the top of each component file.
 | Song | Replace `public/music.mp3` |
 | Colours | `:root` at the top of `App.css` |
 
-**Add a photo:** save it as `public/images/photo8.jpeg`, then add a line to `MEMORIES` or `HIMACHAL`:
+**Add a photo:** save it as `src/images/photo8.jpeg`, then add a line to `MEMORIES` or `HIMACHAL`:
 
 ```js
 { photo: 'photo8', alt: 'What the photo shows', caption: 'Your caption' },
