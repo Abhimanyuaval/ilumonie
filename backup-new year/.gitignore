@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+*.log
+.vercel
+.env*
+.tools/
+
+# Kept only on this computer
+/JMSN*.mp3
+# Original photos: some contain GPS locations
+/original-photos/

@@ -1,96 +1,64 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import Sky from './components/Sky.jsx'
-import Welcome from './components/Welcome.jsx'
-import Memories from './components/Memories.jsx'
-import LoveLetter from './components/LoveLetter.jsx'
-import Reasons from './components/Reasons.jsx'
-import Promises from './components/Promises.jsx'
-import NewYear from './components/NewYear.jsx'
-import FinalSurprise from './components/FinalSurprise.jsx'
+import Experience from './components/Experience.jsx'
+import { INTRO } from './content/words.js'
+import { STORY, HIMACHAL, HER } from './content/photos.js'
 
-/** Marks every [data-reveal] element as seen when it scrolls in; App.css animates it. */
-function useReveal() {
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue
-          entry.target.dataset.seen = ''
-          observer.unobserve(entry.target)
-        }
-      },
-      { threshold: 0.2 },
-    )
-    document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
-  }, [])
-}
+const gallery = [STORY[0], HIMACHAL.photos[1], STORY[1], HER.photos[0]]
 
-export default function App() {
+function App() {
   const audioRef = useRef(null)
   const sky = useRef(null)
   const [playing, setPlaying] = useState(false)
-  const [midnight, setMidnight] = useState(false)
-  useReveal()
-
-  // Browsers only allow sound after a tap, so the welcome button starts it.
-  const playMusic = () => {
-    audioRef.current.volume = 0.7
-    audioRef.current.play().catch(() => {})
-  }
+  const [started, setStarted] = useState(false)
 
   const begin = () => {
-    playMusic()
-    sky.current.show(6)
-    // Let the first rockets fly before moving on
-    setTimeout(() => {
-      if (scrollY < innerHeight / 3) document.getElementById('story').scrollIntoView()
-    }, 2600)
+    audioRef.current.volume = 0.52
+    audioRef.current.play().catch(() => {})
+    setStarted(true)
+    sky.current?.show(5)
+    window.setTimeout(() => document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' }), 120)
+  }
+  const toggleMusic = () => {
+    if (playing) audioRef.current.pause()
+    else audioRef.current.play().catch(() => {})
   }
 
-  // If the page is open when 2027 arrives, wherever Monie is on it
-  const celebrate = useCallback(() => {
-    setMidnight(true)
-    sky.current.show(24)
-    setTimeout(() => setMidnight(false), 9000)
-  }, [])
+  return <>
+    <Sky ref={sky} />
+    <audio ref={audioRef} src="/chand-mera-dil.mp3" loop preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+    <button type="button" className={`music-toggle ${playing ? 'music-toggle--on' : ''}`} onClick={toggleMusic} aria-label={playing ? 'Pause music' : 'Play music'} aria-pressed={playing}><span /><span /><span /></button>
 
-  return (
-    <>
-      <Sky ref={sky} />
-      <audio
-        ref={audioRef}
-        src="/chand-mera-dil.mp3"
-        loop
-        preload="none"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-      />
-      <button
-        type="button"
-        className={`music ${playing ? 'music--on' : ''}`}
-        onClick={() => (playing ? audioRef.current.pause() : playMusic())}
-        aria-label={playing ? 'Pause Chand Mera Dil' : 'Play Chand Mera Dil'}
-      >
-        <i /><i /><i />
-      </button>
-
-      <main>
-        <Welcome onBegin={begin} onMidnight={celebrate} />
-        <Memories />
-        <LoveLetter />
-        <Reasons />
-        <Promises sky={sky} />
-        <NewYear sky={sky} />
-        <FinalSurprise sky={sky} />
-      </main>
-
-      {midnight && (
-        <div className="midnight" role="status">
-          <strong>It’s 2027!</strong>
-          <span>Happy New Year, Monie</span>
+    <main>
+      <section className="cover" id="top">
+        <div className="cover__copy">
+          <a className="wordmark" href="#top"><span className="wordmark__mark">m.</span> THE MONIE EXPERIENCE</a>
+          <p className="eyebrow cover__eyebrow">{INTRO.eyebrow}</p>
+          <h1>{INTRO.title.split('\n').map((line) => <span key={line}>{line}</span>)}</h1>
+          <div className="cover__message">{INTRO.paragraphs.map((line) => <p key={line}>{line}</p>)}<p className="cover__sign">{INTRO.sign} <span>♥</span></p></div>
+          <button type="button" className="button cover__button" onClick={begin} disabled={started}>{started ? 'Our adventure is open' : INTRO.button}<span aria-hidden="true">↗</span></button>
+          <span className="cover__note">A tiny love game, with a very big soft spot for you.</span>
         </div>
-      )}
-    </>
-  )
+        <div className="cover__art" aria-label="A collage of our favourite memories">
+          <div className="cover__orbit cover__orbit--one" /><div className="cover__orbit cover__orbit--two" />
+          <figure className="cover-photo cover-photo--main"><img src={gallery[0].src} alt={gallery[0].alt} fetchPriority="high" /><figcaption>our little universe</figcaption></figure>
+          <figure className="cover-photo cover-photo--small"><img src={gallery[1].src} alt={gallery[1].alt} /><figcaption>the best days</figcaption></figure>
+          <div className="cover__seal" aria-hidden="true"><span>♥</span><small>for you</small></div>
+          <p className="cover__date">A note from Abhie <i>✳</i> just because</p>
+        </div>
+        <a className="scroll-cue" href="#memories" aria-label="Scroll to our memories"><span>↓</span></a>
+      </section>
+
+      <section className="memory-intro" id="memories">
+        <div className="memory-intro__heading"><p className="eyebrow">BEFORE WE PLAY</p><h2>Some favourite<br /><em>little things.</em></h2><p>Five days in the mountains. Long drives. Your face when the food arrives. The kind of memories that keep feeling warm.</p></div>
+        <div className="memory-gallery">{gallery.slice(1).map((photo, i) => <figure className={`memory-photo memory-photo--${i + 1}`} key={photo.src}><img src={photo.src} alt={photo.alt} loading="lazy" /><figcaption><span>0{i + 1}</span>{photo.caption}</figcaption></figure>)}</div>
+      </section>
+
+      <div className="journey-intro"><span className="eyebrow">THE LITTLE GAMES</span><h2>Let’s make a few<br /><em>more memories.</em></h2><p>There are eight little stops. Take your time, pick what feels right, and keep a piece of each one.</p></div>
+      <Experience started={started} sky={sky} />
+    </main>
+    <footer className="footer"><a className="wordmark" href="#top"><span className="wordmark__mark">m.</span> THE MONIE EXPERIENCE</a><p>Made for Monie, with love by Abhie. <span>♥</span></p><a href="#top" className="back-top">Back to the beginning ↑</a></footer>
+  </>
 }
+
+export default App

@@ -1,83 +1,49 @@
-# Happy New Year, Monie
+# The Monie Experience
 
-A full-screen, mobile-first New Year surprise for Monie, made by Abhi.
-Built with React and Vite. All animations are plain CSS and canvas, so it stays light on phones.
+A romantic, playful love game made by Abhie for Monie. It is a mobile-first React and Vite single-page site with a photo story, eight interactive chapters, animated canvas fireworks, and a personal ending.
 
 ## Run it
 
-Needs Node.js 20.19+ or 22.12+. Run these from the main `ilumonie` folder.
+Requires Node.js 20.19+ or 22.12+.
 
 ```bash
-npm install       # first time only
-npm run dev       # open the link it prints
+npm install
+npm run dev
 ```
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Starts the site and reloads when you edit |
-| `npm run dev -- --host` | Same, and lets a phone on your Wi-Fi open it |
-| `npm run build` | Creates the finished site in `dist/` |
-| `npm run preview` | Shows the finished `dist/` site locally |
+| `npm run dev` | Starts the local site |
+| `npm run dev -- --host` | Lets a phone on the same Wi-Fi open it |
+| `npm run build` | Builds the production site into `dist/` |
+| `npm run preview` | Serves the production build locally |
 
-To put it online, import this repo on Vercel. Leave **Root Directory** empty and choose the
-**Vite** preset (build command `npm run build`, output `dist`). Every push to `main` then updates the site.
+## Personalize it
 
-## What happens on the page
+- Edit the opening, game prompts, letters, and finale in `src/content/words.js`.
+- Edit the photo choices, captions, and accessible descriptions in `src/content/photos.js`.
+- Put public, processed JPEGs in `src/images/`. The originals folder is ignored by Git because originals may contain location metadata.
+- Replace `public/chand-mera-dil.mp3` to change the music, keeping its filename.
 
-1. **Welcome:** a heart made of stars, with a live countdown to midnight inside it
-2. **Photo story**, **2026 memories**, **Himachal**, then **Monie's own photo reel**
-3. **Love letter** in an envelope, **reasons**, and **ten New Year promises** that light up when tapped
-4. **2026 rolls into 2027:** each rocket pops open a wish
-5. **Final surprise:** heart explosion, fireworks and the last photo
+## Site map
 
-If the page is open at midnight on 1 January 2027, "It's 2027!" pops up with a big fireworks show.
-After that, the welcome screen says "Happy New Year".
+1. Personal welcome and animated memory collage
+2. Photo memories
+3. Our Love Story Quiz
+4. The Love Puzzle, a matching game
+5. Choose Our Next Adventure
+6. How Well Do You Know Abhie?
+7. Your Comfort Zone
+8. Decode My Heart
+9. Letters From Abhie
+10. One Question That Matters and the finale
 
-## Structure
+The experience stays on one page. Game progress is held in React state for the current visit and is not sent to a server.
 
-```
-ilumonie/
-├── public/
-│   ├── favicon.svg
-│   └── chand-mera-dil.mp3
-├── src/
-│   ├── content/               EDIT HERE
-│   │   ├── words.js             every word on the site
-│   │   └── photos.js            every photo and caption
-│   ├── images/                all the photos
-│   ├── components/
-│   │   ├── Sky.jsx              stars, hearts, rockets, fireworks
-│   │   ├── Welcome.jsx          countdown + full-screen story
-│   │   ├── Memories.jsx         2026, Himachal, Monie's reel
-│   │   ├── LoveLetter.jsx       envelope + letter
-│   │   ├── Reasons.jsx          reasons card deck
-│   │   ├── Promises.jsx         ten promises to tap
-│   │   ├── NewYear.jsx          2026 to 2027, rocket wishes
-│   │   └── FinalSurprise.jsx    heart explosion + last photo
-│   ├── App.jsx                page order, music, midnight popup
-│   ├── App.css                all styling; colours at the top
-│   └── main.jsx               starts React
-├── index.html
-├── package.json
-└── vite.config.js
-```
+## Backup
 
-## Change things
+`backup-new year/` contains the complete previous site snapshot: its source, content, photos, public assets, and project configuration as they stood before the redesign.
 
-- **Words:** edit `src/content/words.js`.
-- **Add a photo:** save it as `src/images/photo21.jpeg`, then add a line to a list in `src/content/photos.js`:
+## Deployment
 
-  ```js
-  photo('photo21', 'Your caption', 'What the photo shows'),
-  ```
-
-  Add `, wide` before the closing bracket for a landscape photo.
-- **Song:** replace `public/chand-mera-dil.mp3`, keeping the same name.
-
-## Good to know
-
-- Phones block sound until a tap, so the music starts with the "Open your surprise" button.
-- Phone photos can contain the GPS location where they were taken. Remove it before adding them here.
-  The untouched originals live in `original-photos/`, which Git ignores.
-- If a visitor's device has "reduce motion" on, the page shows everything without animation.
-- `index.html` asks search engines not to list the site. Anyone with the link can still open it.
+Import the repository into Vercel with the Vite preset, `npm run build` as the build command, and `dist` as the output directory. The `noindex` setting in `index.html` discourages search engines; it does not make a deployed site private.
